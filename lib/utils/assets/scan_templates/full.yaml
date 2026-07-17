@@ -1,0 +1,7 @@
+# 扫描模板：全量扫描
+name: 全量扫描
+kind: discovery
+options:
+  top_ports: 0
+  service_fingerprint: true
+  os_fingerprint: true

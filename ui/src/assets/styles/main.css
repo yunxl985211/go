@@ -1,0 +1,462 @@
+/* Gosm 全局暗色主题样式 - 专业安全工具风格 */
+
+:root {
+  /* Gosm 主题色值 */
+  --gosm-bg: #0f1419;
+  --gosm-panel: #1a1f29;
+  --gosm-panel-2: #232a36;
+  --gosm-border: #2d3543;
+  --gosm-text: #e4e7eb;
+  --gosm-text-secondary: #8b95a5;
+  --gosm-primary: #4a9eff;
+  --gosm-critical: #ff4d4f;
+  --gosm-high: #ff7a45;
+  --gosm-medium: #faad14;
+  --gosm-low: #52c41a;
+  --gosm-info: #8c8c8c;
+  --gosm-sidebar-w: 220px;
+}
+
+/* 覆盖 Element Plus 暗色变量，统一暗色风格 */
+html.dark {
+  --el-bg-color: #1a1f29;
+  --el-bg-color-page: #0f1419;
+  --el-bg-color-overlay: #232a36;
+  --el-text-color-primary: #e4e7eb;
+  --el-text-color-regular: #c0c6d2;
+  --el-text-color-secondary: #8b95a5;
+  --el-text-color-placeholder: #5a6473;
+  --el-border-color: #2d3543;
+  --el-border-color-light: #2d3543;
+  --el-border-color-lighter: #232a36;
+  --el-border-color-extra-light: #1a1f29;
+  --el-fill-color: #232a36;
+  --el-fill-color-light: #1a1f29;
+  --el-fill-color-lighter: #1a1f29;
+  --el-fill-color-blank: #0f1419;
+  --el-color-primary: #4a9eff;
+  --el-color-primary-light-3: #6db0ff;
+  --el-color-primary-light-5: #8ac1ff;
+  --el-color-primary-light-7: #1a3a5c;
+  --el-color-primary-light-9: #14233a;
+  --el-color-primary-dark-2: #3a8ee0;
+  --el-color-success: #52c41a;
+  --el-color-warning: #faad14;
+  --el-color-danger: #ff4d4f;
+  --el-color-error: #ff4d4f;
+  --el-color-info: #8c8c8c;
+  --el-mask-color: rgba(0, 0, 0, 0.6);
+  --el-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --el-box-shadow-light: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--gosm-bg);
+  color: var(--gosm-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* 滚动条暗色化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d3543;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4252;
+}
+
+/* ===== 应用主布局 ===== */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: var(--gosm-bg);
+}
+
+/* 侧边栏 */
+.app-sidebar {
+  width: var(--gosm-sidebar-w);
+  flex-shrink: 0;
+  background: var(--gosm-panel);
+  border-right: 1px solid var(--gosm-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-logo {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--gosm-border);
+  gap: 10px;
+}
+
+.app-logo .logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--gosm-primary), #2c7cd0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 2px 8px rgba(74, 158, 255, 0.3);
+}
+
+.app-logo .logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gosm-text);
+}
+
+.app-logo .logo-sub {
+  font-size: 10px;
+  color: var(--gosm-text-secondary);
+  margin-left: 2px;
+}
+
+.app-nav {
+  flex: 1;
+  padding: 12px 10px;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  color: var(--gosm-text-secondary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-size: 14px;
+  user-select: none;
+}
+
+.nav-item:hover {
+  background: var(--gosm-panel-2);
+  color: var(--gosm-text);
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(74, 158, 255, 0.18), rgba(74, 158, 255, 0.04));
+  color: var(--gosm-primary);
+  border-left: none;
+}
+
+.nav-item.active .nav-icon {
+  color: var(--gosm-primary);
+}
+
+.nav-icon {
+  font-size: 17px;
+  width: 18px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.app-sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--gosm-border);
+  font-size: 12px;
+  color: var(--gosm-text-secondary);
+}
+
+/* 主区域 */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-topbar {
+  height: 56px;
+  flex-shrink: 0;
+  background: var(--gosm-panel);
+  border-bottom: 1px solid var(--gosm-border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  justify-content: space-between;
+}
+
+.app-topbar .topbar-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gosm-text);
+}
+
+.app-topbar .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* 连接状态指示 */
+.conn-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gosm-text-secondary);
+}
+
+.conn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gosm-info);
+  box-shadow: 0 0 6px currentColor;
+}
+
+.conn-dot.online {
+  background: var(--gosm-low);
+  color: var(--gosm-low);
+}
+
+.conn-dot.offline {
+  background: var(--gosm-critical);
+  color: var(--gosm-critical);
+}
+
+.app-content {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 24px;
+}
+
+/* ===== 通用卡片/面板 ===== */
+.panel {
+  background: var(--gosm-panel);
+  border: 1px solid var(--gosm-border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  color: var(--gosm-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 统计卡片网格 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--gosm-panel);
+  border: 1px solid var(--gosm-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card .stat-label {
+  font-size: 12px;
+  color: var(--gosm-text-secondary);
+  margin-bottom: 10px;
+}
+
+.stat-card .stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gosm-text);
+  line-height: 1;
+}
+
+.stat-card .stat-icon {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  font-size: 22px;
+  opacity: 0.55;
+}
+
+.stat-card.accent-primary .stat-value { color: var(--gosm-primary); }
+.stat-card.accent-success .stat-value { color: var(--gosm-low); }
+.stat-card.accent-warning .stat-value { color: var(--gosm-medium); }
+.stat-card.accent-danger .stat-value { color: var(--gosm-critical); }
+
+/* 风险分布条 */
+.risk-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--gosm-panel-2);
+  margin: 12px 0;
+}
+
+.risk-bar .seg {
+  transition: width 0.3s ease;
+}
+
+.risk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--gosm-text-secondary);
+}
+
+.risk-legend .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* 风险等级色 */
+.risk-critical { color: var(--gosm-critical); }
+.risk-high { color: var(--gosm-high); }
+.risk-medium { color: var(--gosm-medium); }
+.risk-low { color: var(--gosm-low); }
+.risk-info { color: var(--gosm-info); }
+
+.bg-critical { background: var(--gosm-critical); }
+.bg-high { background: var(--gosm-high); }
+.bg-medium { background: var(--gosm-medium); }
+.bg-low { background: var(--gosm-low); }
+.bg-info { background: var(--gosm-info); }
+
+/* 页面通用 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Element Plus 组件暗色微调 */
+.el-table {
+  background: transparent;
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--gosm-panel-2);
+  --el-table-border-color: var(--gosm-border);
+  --el-table-row-hover-bg-color: var(--gosm-panel-2);
+  --el-table-header-text-color: var(--gosm-text-secondary);
+  --el-table-text-color: var(--gosm-text);
+}
+
+.el-card {
+  --el-card-bg-color: var(--gosm-panel);
+  --el-card-border-color: var(--gosm-border);
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  background-color: var(--gosm-panel-2) !important;
+  box-shadow: 0 0 0 1px var(--gosm-border) inset !important;
+}
+
+.el-input__inner,
+.el-textarea__inner {
+  color: var(--gosm-text) !important;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--gosm-primary);
+  --el-button-border-color: var(--gosm-primary);
+  --el-button-hover-bg-color: #5aa8ff;
+  --el-button-hover-border-color: #5aa8ff;
+}
+
+.el-drawer {
+  --el-drawer-bg-color: var(--gosm-panel);
+}
+
+.el-dialog {
+  --el-dialog-bg-color: var(--gosm-panel);
+  --el-dialog-title-font-size: 16px;
+}
+
+.el-form-item__label {
+  color: var(--gosm-text-secondary) !important;
+}
+
+.el-switch__core {
+  border-color: var(--gosm-border) !important;
+}
+
+.el-tag {
+  border: none;
+}
+
+.el-menu {
+  background: transparent;
+  border-right: none;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--gosm-text-secondary);
+  font-size: 13px;
+}
+
+/* 工具类 */
+.flex { display: flex; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.text-secondary { color: var(--gosm-text-secondary); }
+.text-mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace; }
+.fw-600 { font-weight: 600; }

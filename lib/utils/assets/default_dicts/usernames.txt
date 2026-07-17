@@ -1,0 +1,14 @@
+root
+admin
+administrator
+test
+guest
+user
+ftp
+www
+nginx
+mysql
+postgres
+redis
+oracle
+sa

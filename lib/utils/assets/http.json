@@ -1,0 +1,12 @@
+{
+  "fingerprints": [
+    {"name": "Apache", "headers": {"Server": "Apache"}, "banner_keywords": ["apache"]},
+    {"name": "Nginx", "headers": {"Server": "nginx"}, "banner_keywords": ["nginx"]},
+    {"name": "Microsoft-IIS", "headers": {"Server": "Microsoft-IIS"}, "banner_keywords": ["microsoft-iis"]},
+    {"name": "Tomcat", "headers": {"Server": "Apache-Coyote"}, "banner_keywords": ["coyote", "tomcat"]},
+    {"name": "Caddy", "headers": {"Server": "Caddy"}, "banner_keywords": ["caddy"]},
+    {"name": "OpenResty", "headers": {"Server": "openresty"}, "banner_keywords": ["openresty"]},
+    {"name": "Jetty", "headers": {"Server": "Jetty"}, "banner_keywords": ["jetty"]},
+    {"name": "Tengine", "headers": {"Server": "Tengine"}, "banner_keywords": ["tengine"]}
+  ]
+}

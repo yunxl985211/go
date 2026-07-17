@@ -1,0 +1,6 @@
+# 扫描模板：Web 深度扫描
+name: Web 深度扫描
+kind: vuln_web
+options:
+  top_ports: 100
+  service_fingerprint: true

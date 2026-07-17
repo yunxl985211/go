@@ -1,0 +1,1 @@
+"use strict";const r=require("electron"),n=process.env.GOSM_BACKEND_ADDR||"127.0.0.1:17890";r.contextBridge.exposeInMainWorld("gosm",{getBackendAddr:()=>n,platform:process.platform,request:e=>r.ipcRenderer.invoke("gosm:http-request",e),openExternal:e=>r.ipcRenderer.invoke("gosm:open-external",e)});

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Apache HTTP Server",
+    "product": "apache",
+    "version_regex": "Apache/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+    "banner_pattern": "^Apache",
+    "header_pattern": "Server:\\s*Apache(/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?",
+    "confidence": 95,
+    "priority": 90
+  },
+  {
+    "name": "Nginx",
+    "product": "nginx",
+    "version_regex": "nginx/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+    "banner_pattern": "^nginx",
+    "header_pattern": "Server:\\s*nginx(/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?))?",
+    "confidence": 95,
+    "priority": 90
+  },
+  {
+    "name": "Microsoft IIS",
+    "product": "iis",
+    "version_regex": "Microsoft-IIS/([0-9]+\\.[0-9]+)",
+    "banner_pattern": "^Microsoft-IIS",
+    "header_pattern": "Server:\\s*Microsoft-IIS/([0-9]+\\.[0-9]+)",
+    "confidence": 96,
+    "priority": 88
+  },
+  {
+    "name": "Apache Tomcat",
+    "product": "tomcat",
+    "version_regex": "Apache-Coyote/([0-9]+\\.[0-9]+)",
+    "banner_pattern": "Apache-Coyote",
+    "header_pattern": "Server:\\s*Apache-Coyote/([0-9]+\\.[0-9]+)",
+    "confidence": 90,
+    "priority": 85
+  },
+  {
+    "name": "Oracle WebLogic Server",
+    "product": "weblogic",
+    "version_regex": "WebLogic Server\\s+([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+    "banner_pattern": "WebLogic",
+    "header_pattern": "Server:\\s*WebLogic",
+    "confidence": 88,
+    "priority": 80
+  },
+  {
+    "name": "JBoss Application Server",
+    "product": "jboss",
+    "version_regex": "JBoss-([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+    "banner_pattern": "JBoss",
+    "header_pattern": "Server:\\s*JBoss-EAP/([0-9]+\\.[0-9]+)",
+    "confidence": 85,
+    "priority": 78
+  },
+  {
+    "name": "Eclipse Jetty",
+    "product": "jetty",
+    "version_regex": "Jetty\\(([0-9]+\\.[0-9]+(?:\\.v[0-9]+)?)\\)",
+    "banner_pattern": "Jetty",
+    "header_pattern": "Server:\\s*Jetty\\(([0-9.]+\\.v\\d+)\\)",
+    "confidence": 88,
+    "priority": 75
+  },
+  {
+    "name": "OpenResty",
+    "product": "openresty",
+    "version_regex": "openresty/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+    "banner_pattern": "openresty",
+    "header_pattern": "Server:\\s*openresty/([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+    "confidence": 90,
+    "priority": 72
+  }
+]

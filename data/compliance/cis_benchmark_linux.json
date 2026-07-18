@@ -1,0 +1,92 @@
+[
+  {
+    "id": "CIS-LINUX-1.1.1",
+    "category": "系统权限",
+    "title": "确保 /etc/passwd 文件权限为 0644 且属主为 root",
+    "check_method": "stat -c '%a %U %G' /etc/passwd",
+    "criteria": "权限 0644 且属主 root:root",
+    "remediation": "执行 chown root:root /etc/passwd && chmod 644 /etc/passwd",
+    "risk_level": "high"
+  },
+  {
+    "id": "CIS-LINUX-1.1.2",
+    "category": "系统权限",
+    "title": "确保 /etc/shadow 文件权限为 0640 且属主为 root:shadow",
+    "check_method": "stat -c '%a %U %G' /etc/shadow",
+    "criteria": "权限 0640 且属主 root:shadow（或 root:root）",
+    "remediation": "执行 chown root:shadow /etc/shadow && chmod 640 /etc/shadow",
+    "risk_level": "high"
+  },
+  {
+    "id": "CIS-LINUX-2.1.1",
+    "category": "服务配置",
+    "title": "确保未启用 xinetd 服务（如已安装）",
+    "check_method": "systemctl is-enabled xinetd 2>/dev/null",
+    "criteria": "返回 disabled 或 not-found",
+    "remediation": "执行 systemctl --now mask xinetd",
+    "risk_level": "medium"
+  },
+  {
+    "id": "CIS-LINUX-2.2.1",
+    "category": "服务配置",
+    "title": "确保时间同步服务（chrony 或 ntp）已启用",
+    "check_method": "systemctl is-enabled chronyd 2>/dev/null || systemctl is-enabled ntpd 2>/dev/null",
+    "criteria": "至少一个服务返回 enabled",
+    "remediation": "执行 systemctl --now enable chronyd",
+    "risk_level": "low"
+  },
+  {
+    "id": "CIS-LINUX-5.1.1",
+    "category": "账户安全",
+    "title": "确保密码最小长度不少于 14 位",
+    "check_method": "grep ^minlen /etc/security/pwquality.conf",
+    "criteria": "minlen >= 14",
+    "remediation": "在 /etc/security/pwquality.conf 中设置 minlen = 14",
+    "risk_level": "medium"
+  },
+  {
+    "id": "CIS-LINUX-5.2.1",
+    "category": "账户安全",
+    "title": "确保 SSH 禁止 root 直接登录",
+    "check_method": "sshd -T | grep permitrootlogin",
+    "criteria": "permitrootlogin no",
+    "remediation": "在 /etc/ssh/sshd_config 中设置 PermitRootLogin no 并 systemctl reload sshd",
+    "risk_level": "high"
+  },
+  {
+    "id": "CIS-LINUX-3.1.1",
+    "category": "网络配置",
+    "title": "确保系统不允许 IPv6 转发（未使用 IPv6 时）",
+    "check_method": "sysctl net.ipv6.conf.all.forwarding",
+    "criteria": "值为 0",
+    "remediation": "在 /etc/sysctl.conf 设置 net.ipv6.conf.all.forwarding = 0 并执行 sysctl -p",
+    "risk_level": "medium"
+  },
+  {
+    "id": "CIS-LINUX-3.2.1",
+    "category": "网络配置",
+    "title": "确保禁止 IP 源路由",
+    "check_method": "sysctl net.ipv4.conf.all.accept_source_route",
+    "criteria": "值为 0",
+    "remediation": "设置 net.ipv4.conf.all.accept_source_route = 0 并 sysctl -p",
+    "risk_level": "medium"
+  },
+  {
+    "id": "CIS-LINUX-4.1.1",
+    "category": "日志审计",
+    "title": "确保 rsyslog 或 syslog-ng 服务已安装并启用",
+    "check_method": "systemctl is-enabled rsyslog 2>/dev/null || systemctl is-enabled syslog-ng 2>/dev/null",
+    "criteria": "至少一个服务返回 enabled",
+    "remediation": "执行 yum install rsyslog && systemctl --now enable rsyslog",
+    "risk_level": "medium"
+  },
+  {
+    "id": "CIS-LINUX-4.2.1",
+    "category": "日志审计",
+    "title": "确保 auditd 守护进程已启用",
+    "check_method": "systemctl is-enabled auditd",
+    "criteria": "返回 enabled",
+    "remediation": "执行 systemctl --now enable auditd",
+    "risk_level": "high"
+  }
+]

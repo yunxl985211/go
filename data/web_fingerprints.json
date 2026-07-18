@@ -1,0 +1,92 @@
+[
+  {
+    "name": "WordPress",
+    "category": "CMS",
+    "header_match": "X-Powered-By:\\s*WordPress",
+    "cookie_match": "wordpress_logged_in_|wp-settings-",
+    "html_match": "<meta name=\"generator\" content=\"WordPress ([0-9.]+)\"",
+    "path_match": "/wp-content/|/wp-includes/",
+    "file_hash": ""
+  },
+  {
+    "name": "Drupal",
+    "category": "CMS",
+    "header_match": "X-Generator:\\s*Drupal",
+    "cookie_match": "Drupal\\.visitor\\.|SSESS[0-9a-f]+",
+    "html_match": "<meta name=\"Generator\" content=\"Drupal ([0-9]+)",
+    "path_match": "/sites/default/files/|/misc/drupal.js",
+    "file_hash": ""
+  },
+  {
+    "name": "ThinkPHP",
+    "category": "framework",
+    "header_match": "X-Powered-By:\\s*ThinkPHP",
+    "cookie_match": "PHPSESSID",
+    "html_match": "<meta name=\"generator\" content=\"ThinkPHP",
+    "path_match": "/index\\.php/([a-z])/|/public/static/",
+    "file_hash": ""
+  },
+  {
+    "name": "Spring Boot",
+    "category": "framework",
+    "header_match": "X-Application-Context:\\s*application",
+    "cookie_match": "JSESSIONID",
+    "html_match": "Whitelabel Error Page|<title>Application Error</title>",
+    "path_match": "/actuator/health|/actuator/env",
+    "file_hash": ""
+  },
+  {
+    "name": "Apache Struts2",
+    "category": "framework",
+    "header_match": "X-Powered-By:\\s*Struts",
+    "cookie_match": "JSESSIONID",
+    "html_match": "<title>Struts Problem Report</title>|Struts is running",
+    "path_match": "/struts/webconsole.html|/struts/devmode.action",
+    "file_hash": ""
+  },
+  {
+    "name": "Apache Tomcat",
+    "category": "middleware",
+    "header_match": "Server:\\s*Apache-Coyote",
+    "cookie_match": "JSESSIONID",
+    "html_match": "<title>Apache Tomcat/([0-9.]+)",
+    "path_match": "/manager/html|/docs/",
+    "file_hash": ""
+  },
+  {
+    "name": "PHP",
+    "category": "language",
+    "header_match": "X-Powered-By:\\s*PHP/([0-9.]+)",
+    "cookie_match": "PHPSESSID",
+    "html_match": "",
+    "path_match": "/info\\.php|/phpinfo\\.php",
+    "file_hash": ""
+  },
+  {
+    "name": "Java Servlet",
+    "category": "language",
+    "header_match": "X-Powered-By:\\s*(JSP|Servlet)",
+    "cookie_match": "JSESSIONID",
+    "html_match": "<%@ page|jsp",
+    "path_match": "\\.jsp($|\\?)",
+    "file_hash": ""
+  },
+  {
+    "name": "jQuery",
+    "category": "component",
+    "header_match": "",
+    "cookie_match": "",
+    "html_match": "<script[^>]+jquery(-[0-9.]+)?(?:\\.min)?\\.js",
+    "path_match": "/jquery/",
+    "file_hash": ""
+  },
+  {
+    "name": "Bootstrap",
+    "category": "component",
+    "header_match": "",
+    "cookie_match": "",
+    "html_match": "<link[^>]+bootstrap(?:\\.min)?\\.(?:css|js)",
+    "path_match": "/bootstrap/",
+    "file_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  }
+]

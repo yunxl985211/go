@@ -1,0 +1,32 @@
+{
+  "name": "全量扫描",
+  "description": "开启全部探测模块与漏洞检测规则，全端口扫描、深度爆破、合规审计一并执行，单目标扫描时长 30-60 分钟。适用于重要资产上线前安全验收与等保测评。",
+  "modules": [
+    "host_alive",
+    "port_scan",
+    "service_detect",
+    "web_fingerprint",
+    "web_crawler",
+    "vuln_detect",
+    "brute_force",
+    "compliance_audit",
+    "credential_check",
+    "weak_password"
+  ],
+  "concurrency": 50,
+  "timeout_seconds": 3600,
+  "ports": "1-65535",
+  "depth": 3,
+  "scan_types": [
+    "icmp_alive",
+    "tcp_syn_scan",
+    "udp_scan",
+    "full_service_fingerprint",
+    "all_vuln_rules",
+    "deep_brute_force",
+    "cis_baseline_audit",
+    "level2_baseline_audit",
+    "directory_brute",
+    "subdomain_enum"
+  ]
+}

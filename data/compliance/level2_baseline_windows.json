@@ -1,0 +1,92 @@
+[
+  {
+    "id": "WIN-LEVEL2-1.1.1",
+    "category": "账户策略",
+    "title": "密码必须符合复杂性要求",
+    "check_method": "secedit /export /cfg policy.inf 后检查 PasswordComplexity 字段",
+    "criteria": "PasswordComplexity = 1",
+    "remediation": "执行 net accounts /minpwlen:8 /uniquepw:5 并通过组策略启用密码复杂性",
+    "risk_level": "high"
+  },
+  {
+    "id": "WIN-LEVEL2-1.2.1",
+    "category": "账户策略",
+    "title": "账户锁定阈值不超过 5 次错误尝试",
+    "check_method": "net accounts 检查 Lockout threshold",
+    "criteria": "Lockout threshold <= 5 且 > 0",
+    "remediation": "执行 net accounts /lockoutthreshold:5",
+    "risk_level": "medium"
+  },
+  {
+    "id": "WIN-LEVEL2-2.1.1",
+    "category": "审核策略",
+    "title": "审核登录事件（成功与失败）",
+    "check_method": "auditpol /get /category:登录/注销",
+    "criteria": "Logon 成功与失败均为启用",
+    "remediation": "执行 auditpol /set /subcategory:登录 /success:enable /failure:enable",
+    "risk_level": "medium"
+  },
+  {
+    "id": "WIN-LEVEL2-2.2.1",
+    "category": "审核策略",
+    "title": "审核特权使用事件",
+    "check_method": "auditpol /get /category:特权使用",
+    "criteria": "特权使用 失败启用",
+    "remediation": "执行 auditpol /set /subcategory:\"特权使用\" /failure:enable",
+    "risk_level": "medium"
+  },
+  {
+    "id": "WIN-LEVEL2-3.1.1",
+    "category": "安全选项",
+    "title": "禁用 LAN Manager 哈希存储",
+    "check_method": "reg query HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa /v NoLMHash",
+    "criteria": "NoLMHash = 1",
+    "remediation": "reg add HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa /v NoLMHash /t REG_DWORD /d 1",
+    "risk_level": "high"
+  },
+  {
+    "id": "WIN-LEVEL2-3.2.1",
+    "category": "安全选项",
+    "title": "限制匿名网络访问命名管道与共享",
+    "check_method": "reg query HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters /v RestrictNullSessAccess",
+    "criteria": "RestrictNullSessAccess = 1",
+    "remediation": "reg add ...\\LanmanServer\\Parameters /v RestrictNullSessAccess /t REG_DWORD /d 1",
+    "risk_level": "high"
+  },
+  {
+    "id": "WIN-LEVEL2-4.1.1",
+    "category": "用户权限",
+    "title": "仅允许 Administrators 远程关机",
+    "check_method": "secedit 导出后检查 SeRemoteShutdownPrivilege",
+    "criteria": "SeRemoteShutdownPrivilege 仅授予 *S-1-5-32-544(Administrators)",
+    "remediation": "通过组策略限制 SeRemoteShutdownPrivilege 仅授予 Administrators",
+    "risk_level": "medium"
+  },
+  {
+    "id": "WIN-LEVEL2-5.1.1",
+    "category": "系统服务",
+    "title": "禁用 Print Spooler 服务（无打印需求场景）",
+    "check_method": "sc query Spooler 检查启动类型",
+    "criteria": "START_TYPE 为 4 (Disabled)",
+    "remediation": "执行 sc config Spooler start= disabled",
+    "risk_level": "high"
+  },
+  {
+    "id": "WIN-LEVEL2-6.1.1",
+    "category": "注册表安全",
+    "title": "限制 SAM 注册表项远程访问权限",
+    "check_method": "reg query HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurePipeServers\\winreg",
+    "criteria": "winreg 项存在且仅允许 Administrators 远程访问",
+    "remediation": "通过组策略配置“限制通过网络远程访问注册表”",
+    "risk_level": "medium"
+  },
+  {
+    "id": "WIN-LEVEL2-6.2.1",
+    "category": "注册表安全",
+    "title": "禁用自动运行（AutoRun）",
+    "check_method": "reg query HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer /v NoDriveTypeAutoRun",
+    "criteria": "NoDriveTypeAutoRun = 0xFF",
+    "remediation": "reg add ...\\Explorer /v NoDriveTypeAutoRun /t REG_DWORD /d 0xFF",
+    "risk_level": "medium"
+  }
+]

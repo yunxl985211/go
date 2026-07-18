@@ -1,0 +1,20 @@
+{
+  "name": "快速扫描",
+  "description": "仅开启存活探测、常用端口扫描与高危漏洞速检，并发数高，单目标扫描时长 < 3 分钟。适用于大规模资产巡检与快速暴露面盘点。",
+  "modules": [
+    "host_alive",
+    "port_scan",
+    "service_detect",
+    "vuln_quick"
+  ],
+  "concurrency": 200,
+  "timeout_seconds": 180,
+  "ports": "21,22,23,25,53,80,110,135,139,143,443,445,465,587,993,995,1433,1521,2049,2181,2375,3306,3389,5432,5900,5984,6379,6443,7001,8080,8443,8888,9000,9090,9200,9300,11211,27017",
+  "depth": 1,
+  "scan_types": [
+    "icmp_alive",
+    "tcp_syn_scan",
+    "top_service_fingerprint",
+    "high_risk_vuln_only"
+  ]
+}

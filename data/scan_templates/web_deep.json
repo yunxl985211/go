@@ -1,0 +1,33 @@
+{
+  "name": "Web 深度扫描",
+  "description": "面向 Web 应用专项深度扫描：全量爬虫、参数枚举、12 类 Web 漏洞深度检测，适用于业务系统上线前与例行 Web 安全审计。",
+  "modules": [
+    "host_alive",
+    "web_fingerprint",
+    "web_crawler",
+    "param_fuzz",
+    "vuln_detect",
+    "directory_brute",
+    "sensitive_file"
+  ],
+  "concurrency": 80,
+  "timeout_seconds": 1800,
+  "ports": "80,443,7001,8000,8080,8443,8888,9000,9090",
+  "depth": 5,
+  "scan_types": [
+    "web_full_crawl",
+    "param_enumeration",
+    "sql_injection",
+    "xss",
+    "command_injection",
+    "file_upload",
+    "file_inclusion",
+    "ssrf",
+    "xxe",
+    "csrf",
+    "directory_traversal",
+    "code_execution",
+    "information_disclosure",
+    "broken_access_control"
+  ]
+}

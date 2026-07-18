@@ -1,0 +1,8 @@
+{
+  "name": "quick_scan",
+  "description": "Fast discovery: host liveness + common ports. No web fingerprinting or POCs.",
+  "modules": ["host-discovery", "port-scan"],
+  "concurrency": 32,
+  "timeout": "3s",
+  "ports": [22, 80, 443, 445, 3389, 8080, 8443]
+}

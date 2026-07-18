@@ -1,0 +1,23 @@
+id: example-robots-txt-exposed
+info:
+  name: robots.txt exposure
+  severity: info
+  description: |
+    Detects a publicly served robots.txt. This is informational only —
+    robots.txt is meant to be public. The POC exists to demonstrate the
+    YAML POC executor's matcher syntax, not to flag a real vulnerability.
+  reference: https://www.rfc-editor.org/rfc/rfc9309
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/robots.txt"
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - "User-agent"
+          - "Disallow"
+        condition: or

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "Apache HTTP Server",
+    "category": "web-server",
+    "header_match": {"Server": "^Apache(/([0-9.]+))?"},
+    "version_regex": "Apache/([0-9.]+)",
+    "confidence": 0.95
+  },
+  {
+    "name": "nginx",
+    "category": "web-server",
+    "header_match": {"Server": "^nginx(/([0-9.]+))?"},
+    "version_regex": "nginx/([0-9.]+)",
+    "confidence": 0.95
+  },
+  {
+    "name": "Microsoft IIS",
+    "category": "web-server",
+    "header_match": {"Server": "^Microsoft-IIS/([0-9.]+)"},
+    "version_regex": "Microsoft-IIS/([0-9.]+)",
+    "confidence": 0.95
+  },
+  {
+    "name": "Tomcat",
+    "category": "app-server",
+    "header_match": {"Server": "(?i)Apache-Coyote|Tomcat"},
+    "version_regex": "Tomcat/([0-9.]+)",
+    "confidence": 0.9
+  },
+  {
+    "name": "PHP",
+    "category": "language",
+    "header_match": {"X-Powered-By": "^PHP/([0-9.]+)"},
+    "version_regex": "PHP/([0-9.]+)",
+    "confidence": 0.9
+  },
+  {
+    "name": "ASP.NET",
+    "category": "framework",
+    "header_match": {"X-Powered-By": "^ASP\\.NET", "X-AspNet-Version": "([0-9.]+)"},
+    "version_regex": "ASP.NET Version:([0-9.]+)",
+    "confidence": 0.9
+  },
+  {
+    "name": "Express",
+    "category": "framework",
+    "header_match": {"X-Powered-By": "^Express"},
+    "confidence": 0.85
+  },
+  {
+    "name": "WordPress",
+    "category": "cms",
+    "body_regex": "<meta[^>]+name=[\"']generator[\"'][^>]+WordPress ([0-9.]+)",
+    "version_regex": "WordPress ([0-9.]+)",
+    "confidence": 0.9
+  },
+  {
+    "name": "OpenResty",
+    "category": "web-server",
+    "header_match": {"Server": "^openresty/([0-9.]+)"},
+    "version_regex": "openresty/([0-9.]+)",
+    "confidence": 0.9
+  },
+  {
+    "name": "Caddy",
+    "category": "web-server",
+    "header_match": {"Server": "^Caddy"},
+    "confidence": 0.85
+  }
+]

@@ -1,0 +1,1 @@
+{"name": "web_deep", "modules": ["crawler", "sql_injection", "xss", "ssrf"], "concurrency": 30, "timeout": 1800}

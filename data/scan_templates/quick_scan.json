@@ -1,0 +1,1 @@
+{"name": "quick_scan", "modules": ["host_discovery", "port_scan"], "concurrency": 100, "timeout": 180}

@@ -1,0 +1,1 @@
+{"name": "full_scan", "modules": ["all"], "concurrency": 50, "timeout": 3600}

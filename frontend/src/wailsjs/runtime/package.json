@@ -1,0 +1,6 @@
+{
+  "name": "@wailsapp/runtime",
+  "version": "2.0.0",
+  "description": "Wails runtime stub package (actual runtime injected by Wails build/dev).",
+  "private": true
+}

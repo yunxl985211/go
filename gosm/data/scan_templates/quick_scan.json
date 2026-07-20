@@ -1,0 +1,19 @@
+{
+  "name": "quick_scan",
+  "description": "快速扫描：常用端口 + 服务指纹 + 高危 CVE",
+  "options": {
+    "concurrency": 100,
+    "timeout": 5
+  },
+  "ports": [21, 22, 23, 25, 53, 80, 110, 135, 139, 143, 443, 445, 1433, 1521, 3306, 3389, 5432, 5900, 6379, 8080, 8443, 9200, 27017],
+  "steps": [
+    {"name": "host_discovery", "enabled": true},
+    {"name": "port_scan", "enabled": true},
+    {"name": "service_fingerprint", "enabled": true},
+    {"name": "cve_scan", "enabled": true},
+    {"name": "web_crawl", "enabled": false},
+    {"name": "web_vuln", "enabled": false},
+    {"name": "brute", "enabled": false},
+    {"name": "compliance", "enabled": false}
+  ]
+}

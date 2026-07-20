@@ -1,0 +1,14 @@
+[
+  {"name": "WordPress", "pattern": "wp-content|wp-includes|wp-json", "type": "cms"},
+  {"name": "Joomla", "pattern": "/components/com_|/media/jui/", "type": "cms"},
+  {"name": "Drupal", "pattern": "Drupal\\.js|sites/all/themes|sites/default/files", "type": "cms"},
+  {"name": "Discuz", "pattern": "discuz_uid|forum\\.php\\?mod=", "type": "cms"},
+  {"name": "DEDECMS", "pattern": "dedeajax|/templets/", "type": "cms"},
+  {"name": "phpMyAdmin", "pattern": "phpmyadmin|phpMyAdmin", "type": "application"},
+  {"name": "Adminer", "pattern": "adminer\\.php|<title>Adminer", "type": "application"},
+  {"name": "Tomcat Manager", "pattern": "/manager/html|Tomcat Web Application Manager", "type": "application"},
+  {"name": "Spring Boot", "pattern": "/actuator|Whitelabel Error Page", "type": "framework"},
+  {"name": "ThinkPHP", "pattern": "thinkphp|/index\\.php\\?s=", "type": "framework"},
+  {"name": "Django", "pattern": "csrfmiddlewaretoken|__admin__", "type": "framework"},
+  {"name": "Laravel", "pattern": "laravel_session|/vendor/laravel", "type": "framework"}
+]

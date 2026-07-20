@@ -1,0 +1,29 @@
+{
+  "name": "web_deep",
+  "description": "Web 深度扫描：爬虫 + 全部 Web 漏洞 + WAF 识别",
+  "options": {
+    "concurrency": 30,
+    "timeout": 15,
+    "crawlDepth": 5,
+    "crawlMaxPages": 200
+  },
+  "ports": [80, 443, 8000, 8080, 8443, 8888, 9000],
+  "steps": [
+    {"name": "host_discovery", "enabled": true},
+    {"name": "port_scan", "enabled": true},
+    {"name": "service_fingerprint", "enabled": true},
+    {"name": "web_crawl", "enabled": true},
+    {"name": "waf_detect", "enabled": true},
+    {"name": "waf_bypass", "enabled": true},
+    {"name": "web_vuln", "enabled": true},
+    {"name": "sql_injection", "enabled": true},
+    {"name": "xss", "enabled": true},
+    {"name": "ssrf", "enabled": true},
+    {"name": "csrf", "enabled": true},
+    {"name": "file_upload", "enabled": true},
+    {"name": "command_injection", "enabled": true},
+    {"name": "xxe", "enabled": true},
+    {"name": "api_security", "enabled": true},
+    {"name": "web_brute", "enabled": true}
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "fingerprints": [
+    {
+      "vulnID": "CVE-2021-44228",
+      "description": "Apache Log4j2 JNDI 注入远程代码执行",
+      "severity": "critical",
+      "matchConditions": {
+        "urlPattern": "/.*",
+        "headerPattern": null,
+        "bodyPattern": "\\$\\{jndi:.*\\}",
+        "method": "ANY"
+      }
+    },
+    {
+      "vulnID": "CVE-2017-5638",
+      "description": "Apache Struts2 S2-045 远程代码执行",
+      "severity": "critical",
+      "matchConditions": {
+        "urlPattern": "/.*\\.do",
+        "headerPattern": "Content-Type: %{.*}",
+        "bodyPattern": null,
+        "method": "POST"
+      }
+    },
+    {
+      "vulnID": "CVE-2014-6271",
+      "description": "Bash Shellshock 远程命令执行",
+      "severity": "high",
+      "matchConditions": {
+        "urlPattern": "/cgi-bin/.*",
+        "headerPattern": "User-Agent: \\(\\) \\{ :; \\}",
+        "bodyPattern": null,
+        "method": "GET"
+      }
+    },
+    {
+      "vulnID": "CVE-2017-12617",
+      "description": "Tomcat PUT 方法任意文件上传",
+      "severity": "high",
+      "matchConditions": {
+        "urlPattern": "/.*\\.jsp",
+        "headerPattern": null,
+        "bodyPattern": null,
+        "method": "PUT"
+      }
+    },
+    {
+      "vulnID": "CVE-2019-0708",
+      "description": "BlueKeep RDP 远程代码执行",
+      "severity": "critical",
+      "matchConditions": {
+        "portPattern": "3389",
+        "bannerPattern": "rdp",
+        "method": null,
+        "bodyPattern": null
+      }
+    },
+    {
+      "vulnID": "CVE-2020-14882",
+      "description": "WebLogic 未授权远程代码执行",
+      "severity": "critical",
+      "matchConditions": {
+        "urlPattern": "/console/css/.*",
+        "headerPattern": null,
+        "bodyPattern": null,
+        "method": "GET"
+      }
+    }
+  ]
+}

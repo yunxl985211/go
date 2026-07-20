@@ -1,0 +1,24 @@
+{
+  "name": "full_scan",
+  "description": "完整扫描：全端口 + 所有检测模块",
+  "options": {
+    "concurrency": 50,
+    "timeout": 10
+  },
+  "ports": "1-65535",
+  "steps": [
+    {"name": "host_discovery", "enabled": true},
+    {"name": "port_scan", "enabled": true},
+    {"name": "service_fingerprint", "enabled": true},
+    {"name": "os_fingerprint", "enabled": true},
+    {"name": "cve_scan", "enabled": true},
+    {"name": "patch_check", "enabled": true},
+    {"name": "web_crawl", "enabled": true},
+    {"name": "web_vuln", "enabled": true},
+    {"name": "brute", "enabled": true},
+    {"name": "database_check", "enabled": true},
+    {"name": "container_check", "enabled": true},
+    {"name": "compliance", "enabled": true},
+    {"name": "poc_execute", "enabled": true}
+  ]
+}

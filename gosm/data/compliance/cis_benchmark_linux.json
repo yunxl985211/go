@@ -1,0 +1,102 @@
+{
+  "platform": "linux",
+  "version": "CIS Benchmark v1.0",
+  "rules": [
+    {
+      "id": "CIS-1.1.1",
+      "title": "确保禁用空闲系统账号",
+      "description": "检查 /etc/passwd 中是否存在登录 shell 但长期未登录的账号",
+      "severity": "medium",
+      "checkCommand": "lastlog -w | awk '$2==\"Never\" && $NF != \"/sbin/nologin\" && $NF != \"/bin/false\" {print $1}'",
+      "remediation": "对未使用的账号设置 nologin 或删除"
+    },
+    {
+      "id": "CIS-1.1.2",
+      "title": "确保 /etc/passwd 文件权限正确",
+      "description": "passwd 文件权限应为 0644 且属主为 root:root",
+      "severity": "high",
+      "checkCommand": "stat -c '%a %U:%G' /etc/passwd",
+      "remediation": "chmod 0644 /etc/passwd && chown root:root /etc/passwd"
+    },
+    {
+      "id": "CIS-1.1.3",
+      "title": "确保 /etc/shadow 文件权限正确",
+      "description": "shadow 文件权限应为 0640 且属主为 root:shadow",
+      "severity": "high",
+      "checkCommand": "stat -c '%a %U:%G' /etc/shadow",
+      "remediation": "chmod 0640 /etc/shadow && chown root:shadow /etc/shadow"
+    },
+    {
+      "id": "CIS-1.2.1",
+      "title": "确保 sudo 权限受限",
+      "description": "检查 sudoers 配置，避免 NOPASSWD 滥用",
+      "severity": "high",
+      "checkCommand": "grep -E 'NOPASSWD|ALL=\\(ALL\\)' /etc/sudoers /etc/sudoers.d/* 2>/dev/null",
+      "remediation": "收紧 sudo 权限，删除不必要的 NOPASSWD"
+    },
+    {
+      "id": "CIS-1.3.1",
+      "title": "确保 SSH 禁用 root 登录",
+      "description": "PermitRootLogin 应设为 no",
+      "severity": "critical",
+      "checkCommand": "grep -E '^PermitRootLogin' /etc/ssh/sshd_config",
+      "remediation": "设置 PermitRootLogin no 并重启 sshd"
+    },
+    {
+      "id": "CIS-1.3.2",
+      "title": "确保 SSH 禁用空密码",
+      "description": "PermitEmptyPasswords 应设为 no",
+      "severity": "critical",
+      "checkCommand": "grep -E '^PermitEmptyPasswords' /etc/ssh/sshd_config",
+      "remediation": "设置 PermitEmptyPasswords no"
+    },
+    {
+      "id": "CIS-1.3.3",
+      "title": "确保 SSH 使用协议 2",
+      "description": "Protocol 应为 2",
+      "severity": "high",
+      "checkCommand": "grep -E '^Protocol' /etc/ssh/sshd_config",
+      "remediation": "设置 Protocol 2"
+    },
+    {
+      "id": "CIS-1.4.1",
+      "title": "确保密码策略设置最小长度",
+      "description": "minlen 应 >= 14",
+      "severity": "medium",
+      "checkCommand": "grep minlen /etc/security/pwquality.conf",
+      "remediation": "设置 minlen = 14"
+    },
+    {
+      "id": "CIS-1.4.2",
+      "title": "确保密码复杂度策略",
+      "description": "ucredit/dcredit/lcredit/ocredit 应 = -1",
+      "severity": "medium",
+      "checkCommand": "grep -E 'ucredit|dcredit|lcredit|ocredit' /etc/security/pwquality.conf",
+      "remediation": "设置各 credit 为 -1"
+    },
+    {
+      "id": "CIS-1.5.1",
+      "title": "确保防火墙启用",
+      "description": "iptables/nftables/firewalld 应运行",
+      "severity": "high",
+      "checkCommand": "systemctl is-active firewalld || iptables -L -n | head",
+      "remediation": "启用 firewalld 或配置 iptables"
+    },
+    {
+      "id": "CIS-1.6.1",
+      "title": "确保 cron 服务运行",
+      "description": "crond 应运行",
+      "severity": "medium",
+      "checkCommand": "systemctl is-active crond || systemctl is-active cron",
+      "remediation": "启用 crond 服务"
+    },
+    {
+      "id": "CIS-1.7.1",
+      "title": "确保历史命令记录受限",
+      "description": "HISTSIZE 应 <= 100",
+      "severity": "low",
+      "checkCommand": "grep -E 'HISTSIZE' /etc/profile /etc/bashrc 2>/dev/null",
+      "remediation": "设置 HISTSIZE=100"
+    }
+  ]
+}

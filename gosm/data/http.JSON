@@ -1,0 +1,10 @@
+[
+  {"name": "Apache HTTP Server", "pattern": "Apache(?:/([\\d.]+))?", "type": "server"},
+  {"name": "Nginx", "pattern": "nginx(?:/([\\d.]+))?", "type": "server"},
+  {"name": "Microsoft IIS", "pattern": "Microsoft-IIS(?:/([\\d.]+))?", "type": "server"},
+  {"name": "Tomcat", "pattern": "Apache-Coyote|Tomcat(?:/([\\d.]+))?", "type": "server"},
+  {"name": "Lighttpd", "pattern": "lighttpd(?:/([\\d.]+))?", "type": "server"},
+  {"name": "Caddy", "pattern": "Caddy", "type": "server"},
+  {"name": "OpenResty", "pattern": "openresty", "type": "server"},
+  {"name": "Jetty", "pattern": "Jetty\\(([\\d.]+)\\)", "type": "server"}
+]
